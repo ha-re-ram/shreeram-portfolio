@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Calendar, MapPin, CheckCircle, Building2 } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle, Building2 } from 'lucide-react';
 import { WORK_EXPERIENCE } from '../data/portfolioData';
 
 export const Experience: React.FC = () => {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Mail, 
   Phone, 
@@ -14,17 +14,51 @@ import { LinkedinIcon, GithubIcon } from './SocialIcons';
 
 export const Contact: React.FC = () => {
   const [copiedType, setCopiedType] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const handleCopy = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2500);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (text: string, type: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+      setCopiedType(type);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedType(null), 2500);
+    } catch {
+      // Clipboard API unavailable; user can select text directly
+    }
   };
 
   return (
     <section id="contact" className="py-20 sm:py-24 border-b border-white/[0.06] bg-[#0c101c]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Screen-reader live announcement for copy state */}
+        <div className="sr-only" aria-live="polite">
+          {copiedType === 'email' && 'Email address copied to clipboard.'}
+          {copiedType === 'phone' && 'Phone number copied to clipboard.'}
+        </div>
+
         {/* Section Header */}
         <div className="max-w-3xl">
           <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-2">
@@ -54,7 +88,7 @@ export const Contact: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center gap-2">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-xs transition-colors"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-xs transition-colors"
               >
                 <span>Compose</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -62,14 +96,14 @@ export const Contact: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                className="p-2.5 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-300 hover:text-white border border-white/[0.08] text-xs transition-colors"
-                title="Copy email address"
-                aria-label="Copy email address"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-300 hover:text-white border border-white/[0.08] text-xs transition-colors"
+                title={copiedType === 'email' ? 'Copied email' : 'Copy email address'}
+                aria-label={copiedType === 'email' ? 'Email copied' : 'Copy email address'}
               >
                 {copiedType === 'email' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-400" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4" />
                 )}
               </button>
             </div>
@@ -88,7 +122,7 @@ export const Contact: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center gap-2">
               <a
                 href={`tel:${PERSONAL_INFO.phoneRaw}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-xs transition-colors"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-xs transition-colors"
               >
                 <span>Call Now</span>
                 <Phone className="w-3.5 h-3.5" />
@@ -96,14 +130,14 @@ export const Contact: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                className="p-2.5 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-300 hover:text-white border border-white/[0.08] text-xs transition-colors"
-                title="Copy phone number"
-                aria-label="Copy phone number"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-300 hover:text-white border border-white/[0.08] text-xs transition-colors"
+                title={copiedType === 'phone' ? 'Copied phone number' : 'Copy phone number'}
+                aria-label={copiedType === 'phone' ? 'Phone number copied' : 'Copy phone number'}
               >
                 {copiedType === 'phone' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-400" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4" />
                 )}
               </button>
             </div>
@@ -124,7 +158,7 @@ export const Contact: React.FC = () => {
                 href={PERSONAL_INFO.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-200 hover:text-white text-xs font-semibold border border-white/[0.08] transition-colors"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-200 hover:text-white text-xs font-semibold border border-white/[0.08] transition-colors"
               >
                 <span>Connect on LinkedIn</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -147,7 +181,7 @@ export const Contact: React.FC = () => {
                 href={PERSONAL_INFO.gitHubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-200 hover:text-white text-xs font-semibold border border-white/[0.08] transition-colors"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#161e31] hover:bg-[#1c2742] text-slate-200 hover:text-white text-xs font-semibold border border-white/[0.08] transition-colors"
               >
                 <span>View Repositories</span>
                 <ExternalLink className="w-3.5 h-3.5" />

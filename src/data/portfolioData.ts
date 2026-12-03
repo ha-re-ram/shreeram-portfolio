@@ -59,7 +59,7 @@ export const PERSONAL_INFO = {
   gitHubHandle: "kshreeram813",
   resumePath: "/assets/Shreeram-Kushwaha-Resume.pdf",
   portraitPath: "/images/shreeram-portrait.webp",
-  portraitFallback: "/images/shree3.jpeg",
+  portraitFallback: "/images/shreeram-portrait.jpg",
   stats: [
     { label: "Experience", value: "3+ Years" },
     { label: "Core Platforms", value: "Android & Flutter" },
@@ -164,22 +164,6 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
 
 export const PERSONAL_PROJECTS: ProjectItem[] = [
   {
-    id: "split-money",
-    title: "Split Money App",
-    year: "2024",
-    category: "personal",
-    summary: "Group expense management and money-splitting Android app with real-time WebSocket group chat and QR contact addition.",
-    description: "An intuitive group expense management application that eliminates awkward bill-splitting discussions. Supports seamless group ledger accounting, contact discovery via profile QR scanning, real-time WebSocket messaging for expense discussions, and push notifications.",
-    features: [
-      "Group expense splitting with automated balance calculations and member account management",
-      "Dynamic user profile with personalized QR code generation for quick contact addition via scanner",
-      "Real-time group chat powered by WebSockets to discuss specific expense amounts and descriptions",
-      "Firebase Cloud Messaging (FCM) integration delivering instant push notifications for transactions and group updates",
-      "Reliable offline data caching and local persistence powered by Room Database"
-    ],
-    technologies: ["Kotlin", "Java", "Android SDK", "Firebase", "WebSockets", "Room DB", "XML UI"]
-  },
-  {
     id: "money-calc",
     title: "MoneyCalc",
     year: "2026",
@@ -209,6 +193,22 @@ export const PERSONAL_PROJECTS: ProjectItem[] = [
       "Preset dimension formatting tailored for major social media platforms and standard photo aspect ratios"
     ],
     technologies: ["Flutter", "Dart", "Image Processing APIs"]
+  },
+  {
+    id: "split-money",
+    title: "Split Money App",
+    year: "2024",
+    category: "personal",
+    summary: "Group expense management and money-splitting Android app with real-time WebSocket group chat and QR contact addition.",
+    description: "An intuitive group expense management application that eliminates awkward bill-splitting discussions. Supports seamless group ledger accounting, contact discovery via profile QR scanning, real-time WebSocket messaging for expense discussions, and push notifications.",
+    features: [
+      "Group expense splitting with automated balance calculations and member account management",
+      "Dynamic user profile with personalized QR code generation for quick contact addition via scanner",
+      "Real-time group chat powered by WebSockets to discuss specific expense amounts and descriptions",
+      "Firebase Cloud Messaging (FCM) integration delivering instant push notifications for transactions and group updates",
+      "Reliable offline data caching and local persistence powered by Room Database"
+    ],
+    technologies: ["Kotlin", "Java", "Android SDK", "Firebase", "WebSockets", "Room DB", "XML UI"]
   }
 ];
 

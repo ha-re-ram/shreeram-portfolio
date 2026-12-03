@@ -59,11 +59,12 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Filter Pills */}
-        <div className="mt-8 flex items-center gap-2 flex-wrap">
+        <div className="mt-8 flex items-center gap-2 flex-wrap" role="group" aria-label="Filter skills by category">
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+            aria-pressed={activeFilter === 'all'}
+            className={`px-3.5 py-2 min-h-[38px] rounded-md text-xs font-medium transition-all ${
               activeFilter === 'all'
                 ? 'bg-emerald-400 text-slate-950 font-semibold shadow-sm'
                 : 'bg-[#111624] text-slate-300 hover:text-white border border-white/[0.08]'
@@ -76,7 +77,8 @@ export const Skills: React.FC = () => {
               key={cat.name}
               type="button"
               onClick={() => setActiveFilter(cat.name)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+              aria-pressed={activeFilter === cat.name}
+              className={`px-3.5 py-2 min-h-[38px] rounded-md text-xs font-medium transition-all ${
                 activeFilter === cat.name
                   ? 'bg-emerald-400 text-slate-950 font-semibold shadow-sm'
                   : 'bg-[#111624] text-slate-300 hover:text-white border border-white/[0.08]'
@@ -92,32 +94,26 @@ export const Skills: React.FC = () => {
           {filteredCategories.map((category) => (
             <div
               key={category.name}
-              className="panel-card p-5 sm:p-6 flex flex-col justify-between"
+              className="panel-card p-5 sm:p-6 flex flex-col"
             >
-              <div>
-                <div className="flex items-center gap-2.5 pb-3 border-b border-white/[0.06] mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-[#161e31] border border-white/[0.08] flex items-center justify-center shrink-0">
-                    {getCategoryIcon(category.name)}
-                  </div>
-                  <h3 className="text-sm font-semibold text-white tracking-tight">
-                    {category.name}
-                  </h3>
+              <div className="flex items-center gap-2.5 pb-3 border-b border-white/[0.06] mb-4">
+                <div className="w-8 h-8 rounded-lg bg-[#161e31] border border-white/[0.08] flex items-center justify-center shrink-0">
+                  {getCategoryIcon(category.name)}
                 </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="tech-chip"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="text-sm font-semibold text-white tracking-tight">
+                  {category.name}
+                </h3>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-white/[0.04] text-[11px] font-mono text-slate-400">
-                {category.skills.length} verified technologies
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="tech-chip"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

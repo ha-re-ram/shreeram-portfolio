@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Layers, CreditCard, Lock, FileDown, CheckCircle } from 'lucide-react';
+import { Smartphone, Layers, CreditCard, Lock, FileDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export const About: React.FC = () => {
@@ -71,11 +71,6 @@ export const About: React.FC = () => {
                 <p className="text-sm text-slate-300 leading-relaxed">
                   {comp.description}
                 </p>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center gap-2 text-xs text-slate-400">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Production experience across enterprise banking & retail POS</span>
               </div>
             </div>
           ))}

@@ -22,30 +22,28 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             
             {/* Status Indicator */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-6">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] sm:text-xs font-medium mb-6 max-w-full">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Available for Mobile Engineering Opportunities</span>
+              <span>Available for Mobile Engineering Roles</span>
             </div>
 
             {/* Developer Name */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+            <h1 className="text-[clamp(1.875rem,4.5vw,3.75rem)] font-bold tracking-tight text-white leading-[1.1]">
               {PERSONAL_INFO.fullName}
             </h1>
 
             {/* Role & Core Focus */}
-            <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-3 text-sm sm:text-base font-medium">
+            <div className="mt-4 flex flex-wrap items-center gap-y-2 gap-x-4 text-sm sm:text-base font-medium">
               <span className="text-emerald-400 font-semibold text-base sm:text-lg">
                 {PERSONAL_INFO.headline}
               </span>
-              <span className="text-slate-600 hidden sm:inline">•</span>
-              <span className="text-slate-300">
-                Flutter & Android (Kotlin)
+              <span className="text-slate-300 px-2.5 py-0.5 rounded bg-[#111624] border border-white/[0.07] text-xs sm:text-sm">
+                Flutter &amp; Android (Kotlin)
               </span>
-              <span className="text-slate-600 hidden sm:inline">•</span>
-              <span className="inline-flex items-center gap-1 text-slate-400 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs sm:text-sm">
                 <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 {PERSONAL_INFO.location}
               </span>
@@ -99,7 +97,7 @@ export const Hero: React.FC = () => {
                   href={PERSONAL_INFO.linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
                   aria-label="LinkedIn Profile"
                   title="LinkedIn: kshreeram9"
                 >
@@ -109,7 +107,7 @@ export const Hero: React.FC = () => {
                   href={PERSONAL_INFO.gitHubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
                   aria-label="GitHub Profile"
                   title="GitHub: kshreeram813"
                 >
@@ -117,7 +115,7 @@ export const Hero: React.FC = () => {
                 </a>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="p-2.5 rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
                   aria-label="Direct Email"
                   title={`Email: ${PERSONAL_INFO.email}`}
                 >
@@ -125,7 +123,7 @@ export const Hero: React.FC = () => {
                 </a>
                 <a
                   href={`tel:${PERSONAL_INFO.phoneRaw}`}
-                  className="p-2.5 rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#111624] hover:bg-[#161e31] text-slate-300 hover:text-white border border-white/[0.08] transition-colors"
                   aria-label="Direct Phone"
                   title={`Call: ${PERSONAL_INFO.phone}`}
                 >
@@ -150,7 +148,7 @@ export const Hero: React.FC = () => {
                     className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
                     loading="eager"
                     width="800"
-                    height="1067"
+                    height="1066"
                   />
                 </picture>
                 

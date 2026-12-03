@@ -1,0 +1,16 @@
+{
+  "name": "Shreeram Kumar Kushwaha — Mobile App Developer",
+  "short_name": "Shreeram Portfolio",
+  "description": "Portfolio of Shreeram Kumar Kushwaha, Mobile App Developer specializing in Flutter, Kotlin, Android SDK, and POS payment integrations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "icons": [
+    {
+      "src": "/images/shreeram-portrait.jpg",
+      "sizes": "800x1066",
+      "type": "image/jpeg"
+    }
+  ]
+}

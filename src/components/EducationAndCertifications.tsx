@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Award, Calendar, MapPin, CheckCircle } from 'lucide-react';
+import { Award, Calendar, MapPin, CheckCircle } from 'lucide-react';
 import { EDUCATION, CERTIFICATIONS } from '../data/portfolioData';
 
 export const EducationAndCertifications: React.FC = () => {
@@ -73,7 +73,7 @@ export const EducationAndCertifications: React.FC = () => {
                     <Award className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm sm:text-base font-semibold text-white tracking-tight truncate">
+                    <h3 className="text-sm sm:text-base font-semibold text-white tracking-tight leading-snug">
                       {cert.name}
                     </h3>
                     <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
@@ -85,10 +85,6 @@ export const EducationAndCertifications: React.FC = () => {
                   </div>
                 </div>
               ))}
-
-              <div className="p-4 rounded-xl bg-[#111624] border border-white/[0.06] text-xs text-slate-400 leading-relaxed">
-                Continuous professional upskilling covering Android system internals, reactive Flutter state architecture, and asynchronous coroutines.
-              </div>
             </div>
           </div>
 
