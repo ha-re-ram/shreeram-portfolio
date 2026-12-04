@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, FileDown, Smartphone } from 'lucide-react';
+import { Menu, X, FileDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavItem {
@@ -103,9 +103,13 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2.5 sm:gap-3 text-white group rounded-lg p-1 transition-opacity hover:opacity-90 min-w-0"
             aria-label="Shreeram Kumar Kushwaha — Back to top"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:border-emerald-400/60 transition-colors shrink-0">
-              <Smartphone className="w-4 h-4 text-emerald-400" />
-            </div>
+            <img
+              src="/favicon.svg"
+              alt=""
+              width="36"
+              height="36"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shrink-0 transition-transform group-hover:scale-105"
+            />
             <div className="flex flex-col min-w-0">
               <span className="font-semibold text-sm sm:text-base tracking-tight text-white group-hover:text-emerald-400 transition-colors truncate">
                 {PERSONAL_INFO.shortName}

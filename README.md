@@ -28,8 +28,8 @@ The site is a responsive single-page web application built with React, TypeScrip
 - **Build Tool:** Vite 8
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Icons:** Lucide React
-- **Typography:** Inter and JetBrains Mono (via Google Fonts)
-- **SEO & Metadata:** Canonical tags, Open Graph, Twitter Card, Schema.org `ProfilePage` / `Person` JSON-LD, `robots.txt`, `sitemap.xml`, `site.webmanifest`, and custom `404.html`
+- **Typography:** Self-hosted Inter Variable & JetBrains Mono Variable (`@fontsource-variable/*`, zero external font network requests)
+- **SEO & Social Sharing:** Canonical tags, Open Graph (`1200×630` preview banner), Twitter Card, Schema.org `ProfilePage` / `Person` JSON-LD, crawlable SVG/ICO/PNG favicons, `robots.txt`, `sitemap.xml`, `site.webmanifest`, and custom `404.html`
 
 ## Project structure
 
@@ -38,10 +38,17 @@ The site is a responsive single-page web application built with React, TypeScrip
 │   ├── assets/
 │   │   └── Shreeram-Kushwaha-Resume.pdf    # Current resume PDF
 │   ├── images/
+│   │   ├── og-image.jpg                    # 1200x630 social preview card
 │   │   ├── shreeram-portrait.webp          # Web-optimized portrait (800x1066)
-│   │   └── shreeram-portrait.jpg           # JPEG fallback & social preview image
+│   │   └── shreeram-portrait.jpg           # JPEG fallback portrait (800x1066)
 │   ├── 404.html                            # Static 404 page with noindex
-│   ├── _headers                            # Security & cache headers for Cloudflare Pages
+│   ├── _headers                            # Security & cache headers for Cloudflare
+│   ├── apple-touch-icon.png                # 180x180 iOS touch icon
+│   ├── favicon-96x96.png                   # 96x96 PNG site icon
+│   ├── favicon.ico                         # Multi-size favicon (16/32/48)
+│   ├── favicon.svg                         # Vector brand mark
+│   ├── icon-192.png                        # 192x192 web app manifest icon
+│   ├── icon-512.png                        # 512x512 web app manifest icon
 │   ├── robots.txt                          # Crawler directives & sitemap reference
 │   ├── site.webmanifest                    # Web app manifest
 │   └── sitemap.xml                         # XML sitemap
@@ -65,7 +72,6 @@ The site is a responsive single-page web application built with React, TypeScrip
 │   ├── main.tsx
 │   └── vite-env.d.ts
 ├── index.html                              # Metadata, Open Graph, JSON-LD
-├── netlify.toml                            # Optional Netlify build config
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
@@ -119,16 +125,17 @@ The site is a responsive single-page web application built with React, TypeScrip
 - **Resume PDF:** Replace [public/assets/Shreeram-Kushwaha-Resume.pdf](public/assets/Shreeram-Kushwaha-Resume.pdf) keeping the same filename, or update `PERSONAL_INFO.resumePath` in `src/data/portfolioData.ts` and `public/sitemap.xml`.
 - **SEO & social tags:** Update canonical URLs, descriptions, or JSON-LD in [index.html](index.html), [public/sitemap.xml](public/sitemap.xml), and [public/robots.txt](public/robots.txt).
 
-## Deploying to Cloudflare Pages
+## Deploying on Cloudflare
 
-1. Push the repository to GitHub (`main` branch).
-2. In the Cloudflare Dashboard, open **Workers & Pages** > **Create** > **Pages** > **Connect to Git** and select `shreeram-portfolio`.
-3. Set the build configuration:
-   - **Framework preset:** `Vite`
+1. Push changes to the `main` branch on GitHub (`ha-re-ram/shreeram-portfolio`).
+2. Connect the repository to Cloudflare Workers / Pages with:
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Deploy the site, then open **Custom domains** and bind `shreeramkushwaha.com.np` (and `www.shreeramkushwaha.com.np` if desired, redirecting to the apex domain).
-5. After the domain is live over HTTPS, submit `https://shreeramkushwaha.com.np/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+   - **Output / Assets directory:** `dist`
+3. Bind `shreeramkushwaha.com.np` as a Custom Domain on the Worker/Pages project.
+4. To redirect `www.shreeramkushwaha.com.np` to `https://shreeramkushwaha.com.np/`:
+   - Add a proxied `CNAME` record for `www` pointing to `shreeramkushwaha.com.np`.
+   - Create a Redirect Rule matching `Hostname equals www.shreeramkushwaha.com.np` (301 redirect to `https://shreeramkushwaha.com.np/`).
+5. Submit `https://shreeramkushwaha.com.np/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Troubleshooting
 
