@@ -1,11 +1,13 @@
 import React from 'react';
-import { 
-  FolderGit2, 
-  Check, 
-  QrCode, 
-  Calculator, 
+import {
+  FolderGit2,
+  Check,
+  QrCode,
+  Calculator,
   Image as ImageIcon,
-  Play
+  Brain,
+  Play,
+  ExternalLink
 } from 'lucide-react';
 import { PERSONAL_PROJECTS } from '../data/portfolioData';
 
@@ -14,6 +16,8 @@ export const PersonalProjects: React.FC = () => {
     switch (id) {
       case 'money-calc':
         return <Calculator className="w-5 h-5 text-emerald-400" />;
+      case 'brain-trainer':
+        return <Brain className="w-5 h-5 text-teal-400" />;
       case 'split-money':
         return <QrCode className="w-5 h-5 text-teal-400" />;
       case 'image-toolkit':
@@ -26,7 +30,7 @@ export const PersonalProjects: React.FC = () => {
   return (
     <section id="personal-projects" className="py-20 sm:py-24 border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="max-w-3xl">
           <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-2">
@@ -36,12 +40,12 @@ export const PersonalProjects: React.FC = () => {
             Personal Projects
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Independent mobile applications architected and developed from end-to-end, solving real-world challenges across personal finance calculations, group expense sharing, and on-device media processing.
+            Independent mobile applications architected and developed from end-to-end, solving real-world challenges across personal finance calculations, cognitive training, on-device media processing, and group expense sharing.
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Projects Grid (2x2 balanced grid on md+) */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {PERSONAL_PROJECTS.map((project) => {
             const isPublished = Boolean(project.statusBadge);
 
@@ -53,13 +57,13 @@ export const PersonalProjects: React.FC = () => {
                 }`}
               >
                 <div className="p-6 sm:p-7">
-                  
+
                   {/* Top Bar: Icon, Year, Status */}
                   <div className="flex items-start justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-lg bg-[#161e31] border border-white/[0.08] flex items-center justify-center shrink-0">
                       {getProjectIcon(project.id)}
                     </div>
-                    
+
                     <div className="flex flex-col items-end gap-1.5">
                       <span className="font-mono text-xs text-slate-400 px-2.5 py-0.5 rounded bg-[#161e31] border border-white/[0.06]">
                         {project.year}
@@ -76,7 +80,7 @@ export const PersonalProjects: React.FC = () => {
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                     {project.title}
                   </h3>
-                  
+
                   <p className="mt-2 text-xs font-medium text-emerald-400/90 leading-relaxed">
                     {project.summary}
                   </p>
@@ -102,7 +106,7 @@ export const PersonalProjects: React.FC = () => {
 
                 </div>
 
-                {/* Technology Footer */}
+                {/* Technology & Action Footer */}
                 <div className="p-6 sm:p-7 pt-0">
                   <div className="pt-4 border-t border-white/[0.06] flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
@@ -114,6 +118,20 @@ export const PersonalProjects: React.FC = () => {
                       </span>
                     ))}
                   </div>
+
+                  {project.playStoreUrl && (
+                    <a
+                      href={project.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-400 text-emerald-400 hover:text-slate-950 font-semibold text-xs border border-emerald-500/30 transition-colors"
+                      aria-label={`View ${project.title} on Google Play Store`}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>View on Google Play</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
 
               </div>

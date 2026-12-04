@@ -17,7 +17,7 @@ The site is a responsive single-page web application built with React, TypeScrip
 - **About:** Core engineering competencies across native Android, Flutter, POS payment hardware integrations, and security.
 - **Technical Skills:** Eight skill categories with interactive category filtering.
 - **Professional Experience:** Reverse-chronological career history for OmniPayments Software Pvt Ltd and Telestratum Networks Pvt Ltd.
-- **Personal Projects:** Independent applications (`MoneyCalc`, `ImageToolkit`, and `Split Money App`).
+- **Personal Projects:** Independent applications (`MoneyCalc`, `BrainTrainer: Brain Games`, `ImageToolkit`, and `Split Money App`) with direct Google Play Store links for published apps.
 - **Professional Work:** Commercial applications built within employer engineering teams (`OmniBank App`, `Omni Wallet`, `OmniMerchant POS`, `PaddleSport Booking App`, and `Chit Chat AI`).
 - **Education and Certifications:** Academic background at Vel Tech and Udemy credentials.
 - **Contact:** Email and phone actions with clipboard copy, LinkedIn, GitHub, location, and time zone.

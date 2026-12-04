@@ -177,6 +177,24 @@ export const PERSONAL_PROJECTS: ProjectItem[] = [
       "Published on Google Play Store for public use"
     ],
     technologies: ["Flutter", "Dart", "Git", "Play Store"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.kushwaha.moneycalc",
+    statusBadge: "Published on Google Play"
+  },
+  {
+    id: "brain-trainer",
+    title: "BrainTrainer: Brain Games",
+    year: "2026",
+    category: "personal",
+    summary: "Offline-first cognitive training and puzzle application published on the Google Play Store with daily challenges and performance tracking.",
+    description: "An interactive educational and cognitive puzzle application designed for all age groups to sharpen memory, mental arithmetic, reflexes, and pattern recognition without requiring an account or internet connection.",
+    features: [
+      "Interactive mini-games including Memory Game, Math Puzzle, Reaction Test, and Pattern Match across multiple difficulty levels",
+      "Daily Challenges to encourage consistent cognitive practice and track day-to-day improvement",
+      "Detailed local performance tracking monitoring scores, accuracy, wins/losses, average response time, and daily streaks",
+      "Customizable local user profiles with full offline support on Google Play Store"
+    ],
+    technologies: ["Android", "Google Play", "Offline Storage"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.kushwaha.braintrainer",
     statusBadge: "Published on Google Play"
   },
   {
@@ -184,15 +202,17 @@ export const PERSONAL_PROJECTS: ProjectItem[] = [
     title: "ImageToolkit",
     year: "2025",
     category: "personal",
-    summary: "Cross-platform mobile utility for on-device image processing, conversion, compression, and document generation.",
-    description: "A high-performance mobile utility suite designed with Flutter and modern image processing APIs, delivering everyday image manipulation tools directly on the user's device.",
+    summary: "Cross-platform mobile utility published on Google Play for on-device image processing, conversion, compression, and document generation.",
+    description: "A high-performance mobile utility suite designed with Flutter and modern image processing APIs, delivering everyday image editing and conversion tools directly on the user's device.",
     features: [
-      "High-speed image resizing, compression, and format conversion (PNG and JPG)",
-      "Automated background removal leveraging dedicated image processing APIs",
-      "Direct Image-to-PDF conversion for document scanning and document generation",
+      "High-speed image resizing, cropping, compression, and format conversion (PNG and JPG)",
+      "Automated background removal and image enhancement powered by image processing APIs",
+      "Direct Image-to-PDF conversion for document scanning and generation",
       "Preset dimension formatting tailored for major social media platforms and standard photo aspect ratios"
     ],
-    technologies: ["Flutter", "Dart", "Image Processing APIs"]
+    technologies: ["Flutter", "Dart", "Image Processing APIs", "Play Store"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.kushwaha.image_toolkit",
+    statusBadge: "Published on Google Play"
   },
   {
     id: "split-money",
